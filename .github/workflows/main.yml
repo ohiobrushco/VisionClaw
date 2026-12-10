@@ -1,0 +1,40 @@
+
+name: Build VisionClaw Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare app configuration
+        run: |
+          cp samples/CameraAccessAndroid/app/src/main/java/com/meta/wearable/dat/externalsampleapps/cameraaccess/Secrets.kt.example samples/CameraAccessAndroid/app/src/main/java/com/meta/wearable/dat/externalsampleapps/cameraaccess/Secrets.kt
+
+      - name: Build APK
+        working-directory: samples/CameraAccessAndroid
+        env:
+          GITHUB_TOKEN: ${{ secrets.META_GITHUB_TOKEN }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VisionClaw-Android-APK
+          path: samples/CameraAccessAndroid/app/build/outputs/apk/debug/*.apk
