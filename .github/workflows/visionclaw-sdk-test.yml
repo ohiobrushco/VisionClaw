@@ -1,6 +1,9 @@
 name: Test VisionClaw Meta SDK 1.1.1 migration
 
 on:
+  push:
+    branches:
+      - Sdk-1.1.1test
   workflow_dispatch:
 
 jobs:
