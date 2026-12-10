@@ -41,7 +41,7 @@ dependencyResolutionManagement {
     maven {
       url = uri("https://maven.pkg.github.com/facebook/meta-wearables-dat-android")
       credentials {
-        username = "" // not needed
+        username = "ohiobrushco"
         password = System.getenv("GITHUB_TOKEN") ?: localProperties.getProperty("github_token")
       }
     }
