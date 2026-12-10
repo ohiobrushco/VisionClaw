@@ -33,6 +33,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.META_GITHUB_TOKEN }}
         run: |
           chmod +x gradlew
+          sed -i '/org.gradle.java.home/d' gradle.properties
           ./gradlew assembleDebug --no-daemon
 
       - name: Save APK
